@@ -76,3 +76,32 @@ At the end of this phase the k3s cluster exists but has nothing deployed to it y
 - `mise run dns:configure-blocking` — toggle ad blocking anytime.
 - `mise run ollama-cpu:pull-models` — after adding a new model to `scripts/ollama-cpu-pull-models.sh`.
 - `mise run starwars-armada:ingest` — (re)scrapes the Armada blog and rebuilds the embeddings on the `starwars-armada` pod's persistent volume. Needed once after a fresh volume (nothing to retrieve until this runs), and any time you want to refresh the corpus.
+
+## Known issue — AppArmor blocks signals in containers (2026-11-25)
+
+On kernel `7.0.0-43-generic` (Ubuntu 26.04), processes inside containers on the NUC could not signal each other. Postgres was hit hardest: 5 minute recoveries, logins frozen until all 100 connections were used, and a pod stuck in `Terminating`. Turning AppArmor off on the same kernel fixed it. Whether the kernel update caused it is unconfirmed, and `7.0.0-38-generic` was not tried.
+
+**Check** — uses throwaway processes; `DENIED` means the node is affected. Don't use `kill -0`, it succeeds either way:
+
+```sh
+kubectl exec deploy/grafana -- sh -c 'for s in URG TERM KILL; do sleep 1 & c=$!; kill -$s $c 2>/dev/null && echo "$s ok" || echo "$s DENIED"; done'
+```
+
+**Workaround** — run on the NUC. **Manual step**, not managed by Ansible, so a rebuild won't carry it over; only apply it if the check fails. It removes AppArmor confinement from everything on the NUC, so treat it as temporary:
+
+```sh
+echo 'GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT apparmor=0"' | sudo tee /etc/default/grub.d/99-apparmor-off.cfg
+sudo update-grub
+sudo grep -c 'apparmor=0' /boot/grub/grub.cfg # must be above 0 before rebooting
+sudo reboot
+```
+
+**Undo** — after a kernel or AppArmor update, then re-run the check:
+
+```sh
+sudo rm /etc/default/grub.d/99-apparmor-off.cfg
+sudo update-grub
+sudo reboot
+```
+
+Don't `--force` delete a stuck Postgres pod: the old process may still be running on the same data files.
