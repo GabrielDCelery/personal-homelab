@@ -5,3 +5,4 @@ resources:
   - storageclass.yaml
   - cluster.yaml
   - database-miniflux.yaml
+  - database-jobhunt.yaml

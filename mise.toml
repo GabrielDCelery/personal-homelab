@@ -133,7 +133,7 @@ dir = "{{ config_root }}"
 run = "sops exec-env secrets.yaml ./scripts/verify-cloudflare-tokens.sh"
 
 [tasks."k8s:deploy:secrets"]
-description = "Create/update all secret-backed Kubernetes Secrets (Cloudflare, Grafana, homepage, ebay-scraper, miniflux) in one pass"
+description = "Create/update all secret-backed Kubernetes Secrets (Cloudflare, Grafana, homepage, ebay-scraper, miniflux, jobhunt) in one pass"
 dir = "{{ config_root }}"
 run = '''
 #!/usr/bin/env bash
@@ -144,6 +144,7 @@ sops exec-env secrets.yaml '
   ./scripts/k8s-deploy-homepage-secret.sh
   ./scripts/k8s-deploy-ebay-scraper-secret.sh
   ./scripts/k8s-deploy-miniflux-secret.sh
+  ./scripts/k8s-deploy-jobhunt-secret.sh
 '
 '''
 

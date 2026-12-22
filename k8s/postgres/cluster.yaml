@@ -23,6 +23,11 @@ spec:
         login: true
         passwordSecret:
           name: miniflux-db-password
+      - name: jobhunt
+        ensure: present
+        login: true
+        passwordSecret:
+          name: jobhunt-db-password
     services:
       additional:
         - selectorType: rw
