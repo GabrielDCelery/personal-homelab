@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: jobhunt-backfill
+  namespace: default
+spec:
+  schedule: "15,30,45 * * * *"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      activeDeadlineSeconds: 1200
+      template:
+        spec:
+          restartPolicy: Never
+          nodeSelector:
+            homelab-role: nuc
+          containers:
+            - name: jobhunt
+              image: registry.home.gaborzeller.com/homelab/jobhunt:latest
+              imagePullPolicy: Always
+              args: ["backfill", "--max", "3"]
+              env:
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: jobhunt-db-password
+                      key: password
+                - name: JOBHUNT_DSN
+                  value: postgresql://jobhunt:$(DB_PASSWORD)@homelab-postgres-rw.default.svc.cluster.local/jobhunt?sslmode=require
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
