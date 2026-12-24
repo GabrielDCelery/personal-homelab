@@ -4,7 +4,7 @@ metadata:
   name: jobhunt-rules
   namespace: default
 spec:
-  schedule: "55 * * * *"
+  schedule: "12,27,42 * * * *"
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 300
   successfulJobsHistoryLimit: 2
