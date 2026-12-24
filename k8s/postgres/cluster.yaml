@@ -28,6 +28,12 @@ spec:
         login: true
         passwordSecret:
           name: jobhunt-db-password
+      # Read-only role for the Grafana jobhunt dashboard; GRANTs live in scripts/k8s-grant-jobhunt-ro-privileges.sh
+      - name: jobhunt_ro
+        ensure: present
+        login: true
+        passwordSecret:
+          name: jobhunt-ro-db-password
     services:
       additional:
         - selectorType: rw

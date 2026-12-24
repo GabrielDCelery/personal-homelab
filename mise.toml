@@ -145,6 +145,7 @@ sops exec-env secrets.yaml '
   ./scripts/k8s-deploy-ebay-scraper-secret.sh
   ./scripts/k8s-deploy-miniflux-secret.sh
   ./scripts/k8s-deploy-jobhunt-secret.sh
+  ./scripts/k8s-deploy-jobhunt-ro-secret.sh
 '
 '''
 

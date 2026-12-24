@@ -29,6 +29,11 @@ spec:
                 secretKeyRef:
                   name: grafana-admin-credentials
                   key: password
+            - name: JOBHUNT_RO_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: jobhunt-ro-db-password
+                  key: password
           volumeMounts:
             - name: data
               mountPath: /var/lib/grafana

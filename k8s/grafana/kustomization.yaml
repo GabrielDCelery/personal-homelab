@@ -11,6 +11,7 @@ configMapGenerator:
   - name: grafana-dashboards
     files:
       - dashboards/homelab-overview.json
+      - dashboards/jobhunt.json
   - name: grafana-dashboard-provider
     files:
       - provisioning/provider.yaml

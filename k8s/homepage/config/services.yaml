@@ -23,6 +23,10 @@
           url: http://grafana.default.svc.cluster.local:3000
           username: admin
           password: "{{HOMEPAGE_VAR_GRAFANA_ADMIN_PASSWORD}}"
+    - Jobhunt:
+        icon: mdi-briefcase-search
+        href: https://grafana.home.gaborzeller.com/d/jobhunt
+        description: Job scraper dashboard
     - Jellyfin:
         icon: jellyfin.svg
         href: https://jellyfin.home.gaborzeller.com

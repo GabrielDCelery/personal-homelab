@@ -13,3 +13,16 @@ datasources:
     access: proxy
     url: http://loki.default.svc.cluster.local:3100
     editable: false
+  - name: Jobhunt
+    uid: jobhunt-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: homelab-postgres-rw.default.svc.cluster.local:5432
+    user: jobhunt_ro
+    jsonData:
+      database: jobhunt
+      sslmode: require
+      postgresVersion: 1600
+    secureJsonData:
+      password: $JOBHUNT_RO_DB_PASSWORD
+    editable: false
